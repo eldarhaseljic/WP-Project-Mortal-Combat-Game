@@ -1,5 +1,18 @@
 # WP-Project-Mortal-Combat-Game
-Fakultet elektrotehnike Tuzla - Windows programiranje 
+Fakultet elektrotehnike Tuzla - Windows programiranje
+
+Mortal Kombat (Lite Version) — a simplified, two-fighter take on Mortal Kombat, available as a Windows desktop game and as an iPhone game.
+
+## Repository structure
+
+| Folder | What | Details |
+| --- | --- | --- |
+| [`windows/`](windows) | Original Windows game (C++, Win32/GDI, Code::Blocks), local two-player on one keyboard | open `windows/Projekat.cbp` in Code::Blocks |
+| [`ios/`](ios) | iPhone port (Swift, SpriteKit), single-player vs AI, landscape | see [`ios/README.md`](ios/README.md) |
+
+The iOS port reuses the Windows game's art and audio (converted by `ios/Tools/ConvertAssets.swift`, which reads from `windows/`) and ports its combat rules and timings.
+
+## Windows version (original project description)
 
 Radni naziv projekta (programa): Mortal Kombat (Lite Version)
 Kratak opis projekta:
@@ -28,3 +41,7 @@ a dodatni zvučni efekti će biti i prilikom borbe samih boraca.
 U toku borbe borac se može naći u više položaja (odbrambeni - pri čemu blokira određene udarce protivnika,
 ošamućeni - kada primi više udaraca za redom od protivnika).  Postojat će timer, koji ukoliko istekne,
 borac sa većim trenutnim brojem života pobjeđuje. 
+
+## iOS version
+
+Single-player (vs AI) iPhone port built with SpriteKit. Build and run instructions, controls and port notes are in [`ios/README.md`](ios/README.md).

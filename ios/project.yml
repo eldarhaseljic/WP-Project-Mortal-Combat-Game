@@ -1,0 +1,69 @@
+# XcodeGen spec — generate the Xcode project with:  xcodegen generate   (brew install xcodegen)
+name: MortalKombatLite
+
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: false
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"        # iPhone only
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  MortalKombatLite:
+    type: application
+    platform: iOS
+    sources:
+      # Synced folder: shows as a folder in Xcode, Swift files inside are still compiled.
+      - path: Sources
+        type: syncedFolder
+      # One blue folder reference keeps GameAssets/Images and GameAssets/Sounds intact in the bundle.
+      - path: GameAssets
+        type: folder
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Mortal Kombat Lite
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.MortalKombatLite
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+
+  MortalKombatLiteTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: MortalKombatLiteTests
+        type: syncedFolder
+    dependencies:
+      - target: MortalKombatLite
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.MortalKombatLiteTests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  MortalKombatLite:
+    build:
+      targets:
+        MortalKombatLite: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - MortalKombatLiteTests
